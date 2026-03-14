@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOUR — Boutique Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --charcoal: #1a1714;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --muted: #8a7f72;
+    --white: #fdfaf5;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--charcoal);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    transition: background 0.5s, backdrop-filter 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(26,23,20,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.8rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 1px;
+    background: var(--cream);
+    transition: transform 0.4s, opacity 0.4s;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26,23,20,0.97);
+    backdrop-filter: blur(24px);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ─── HERO CANVAS ─── */
+  #heroCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+  }
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+  .hero-cta {
+    margin-top: 3.5rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.35s, color 0.35s;
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+  }
+  .hero-cta:hover { background: var(--gold); color: var(--charcoal); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+  .scroll-hint span {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ─── SLIDING CLOTHES RACK ─── */
+  .rack-section {
+    position: relative;
+    min-height: 100vh;
+    background: #110e0c;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Back panel store name */
+  .rack-back-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .rack-store-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(6rem, 20vw, 22rem);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,169,110,0.08);
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+  }
+
+  /* Wooden rack bar */
+  .rack-bar-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 0 0 0;
+  }
+  .rack-pole {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(180deg, #7a5c2e 0%, #c9a96e 35%, #a07840 70%, #5a3e1b 100%);
+    border-radius: 4px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .rack-pole::before {
+    content: '';
+    position: absolute;
+    top: 1px; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 4px;
+  }
+
+  /* Hangers track */
+  .rack-track {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 40px 60px;
+    margin-top: -4px;
+  }
+  .rack-inner {
+    display: flex;
+    gap: 28px;
+    width: max-content;
+    transition: transform 0.05s linear;
+    will-change: transform;
+  }
+
+  /* Individual hanger + garment */
+  .garment-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .garment-item:hover { transform: translateY(6px); }
+
+  .hanger-svg {
+    width: 60px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .garment-card {
+    width: 200px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.12);
+    border-top: none;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .garment-item:hover .garment-card {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(201,169,110,0.3);
+  }
+  .garment-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .garment-item:hover .garment-img { filter: grayscale(0%); transform: scale(1.03); }
+
+  .garment-info {
+    padding: 14px 14px 18px;
+  }
+  .garment-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .garment-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .garment-price {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* Drag hint */
+  .rack-hint {
+    text-align: center;
+    padding: 1rem 0 2rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.5;
+    position: relative;
+    z-index: 3;
+  }
+  .rack-section-label {
+    text-align: center;
+    padding: 5rem 0 3rem;
+    position: relative;
+    z-index: 3;
+  }
+  .rack-section-label span {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .rack-section-label h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--white);
+    margin-top: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── PRODUCTS GRID ─── */
+  .products-section {
+    background: var(--charcoal);
+    padding: 8rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  .section-header .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: #1e1a16;
+  }
+  .product-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.6s;
+    filter: brightness(0.88);
+  }
+  .product-card:hover img { transform: scale(1.06); filter: brightness(0.7); }
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,23,20,0.9) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.8rem;
+    transform: translateY(8px);
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-overlay { transform: translateY(0); }
+  .product-overlay .p-cat {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .product-overlay .p-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .product-overlay .p-price {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-section {
+    background: #0e0c09;
+    padding: 10rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .about-text .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 2rem;
+    letter-spacing: 0.03em;
+  }
+  .about-text p {
+    font-size: 0.82rem;
+    line-height: 2;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    max-width: 500px;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%);
+  }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -16px; left: -16px;
+    right: 16px; bottom: 16px;
+    border: 1px solid rgba(201,169,110,0.18);
+    z-index: -1;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080705;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    border-top: 1px solid rgba(201,169,110,0.1);
+    position: relative;
+    z-index: 1;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .footer-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(201,169,110,0.25);
+  }
+  .footer-bottom {
+    text-align: center;
+  }
+  .footer-bottom p {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    opacity: 0.6;
+    margin-bottom: 0.4rem;
+  }
+  .footer-bottom a {
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+  }
+  .footer-bottom a:hover { opacity: 1; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50%       { transform: scaleY(0.5); opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.8rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-title { font-size: clamp(3rem, 12vw, 6rem); }
+    .products-section { padding: 5rem 1.5rem; }
+    .about-section { grid-template-columns: 1fr; gap: 3rem; padding: 6rem 1.8rem; }
+    .about-text h2 { font-size: 2.2rem; }
+    .rack-track { padding: 0 16px 50px; }
+    footer { padding: 3rem 1.5rem; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+  }
+  @media (max-width: 600px) {
+    .garment-item { width: 150px; }
+    .garment-img { height: 180px; }
+    .garment-card { width: 150px; }
+    .rack-inner { gap: 16px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .product-card img { height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Velour</a>
+  <ul class="nav-links">
+    <li><a href="#rack">Koleksioni</a></li>
+    <li><a href="#products">Produktet</a></li>
+    <li><a href="#about">Historia</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#rack" class="mob-link">Koleksioni</a>
+  <a href="#products" class="mob-link">Produktet</a>
+  <a href="#about" class="mob-link">Historia</a>
+  <a href="#contact" class="mob-link">Kontakt</a>
+</div>
+
+<!-- 3D CANVAS -->
+<canvas id="heroCanvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Boutique Fashion — Koleksioni 2025</p>
+  <h1 class="hero-title">Ve<em>lour</em></h1>
+  <p class="hero-sub">Elegancë e Rafinuar · Stil i Pafund</p>
+  <a href="#rack" class="hero-cta">Zbulo Koleksionin</a>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SLIDING CLOTHES RACK -->
+<section class="rack-section" id="rack">
+  <!-- Background store name panel (wooden rack back) -->
+  <div class="rack-back-panel">
+    <div class="rack-store-name">VELOUR</div>
+  </div>
+
+  <div class="rack-section-label reveal">
+    <span>Koleksioni i Ri</span>
+    <h2>Sliding Clothes Rack</h2>
+  </div>
+
+  <!-- Wooden pole -->
+  <div class="rack-bar-wrap">
+    <div class="rack-pole"></div>
+  </div>
+
+  <!-- Scrollable hangers -->
+  <div class="rack-track" id="rackTrack">
+    <div class="rack-inner" id="rackInner">
+
+      <!-- GARMENT ITEMS — CDN images -->
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Fustan Elegance" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Fustane</div>
+            <div class="garment-name">Elegance Noir</div>
+            <div class="garment-price">€ 289</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80" alt="Blazer Classic" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Blazer</div>
+            <div class="garment-name">Classic Ivory</div>
+            <div class="garment-price">€ 345</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Triko Silk" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Aksesore</div>
+            <div class="garment-name">Silk Drape</div>
+            <div class="garment-price">€ 178</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1551163943-3f7fb896f6e1?w=400&q=80" alt="Xhaketë Velvet" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Xhaketa</div>
+            <div class="garment-name">Velvet Dusk</div>
+            <div class="garment-price">€ 420</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80" alt="Fustan Pearl" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Fustane</div>
+            <div class="garment-name">Pearl Glow</div>
+            <div class="garment-price">€ 315</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&q=80" alt="Coat Winter" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Pallto</div>
+            <div class="garment-name">Winter Grace</div>
+            <div class="garment-price">€ 580</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?w=400&q=80" alt="Set Linen" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Set</div>
+            <div class="garment-name">Linen Cloud</div>
+            <div class="garment-price">€ 390</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="garment-item">
+        <svg class="hanger-svg" viewBox="0 0 60 32" fill="none"><path d="M30 2 C30 2 33 2 33 6 C33 10 30 11 30 11" stroke="#c9a96e" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 11 L4 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M30 11 L56 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/><path d="M2 28 L58 28" stroke="#c9a96e" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div class="garment-card">
+          <img class="garment-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80" alt="Trench Coat" loading="lazy">
+          <div class="garment-info">
+            <div class="garment-cat">Pallto</div>
+            <div class="garment-name">Trench Élite</div>
+            <div class="garment-price">€ 495</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /rack-inner -->
+  </div><!-- /rack-track -->
+  <p class="rack-hint">← Tërhiq për të eksploruar →</p>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section class="products-section" id="products">
+  <div class="section-header reveal">
+    <span class="eyebrow">Koleksioni 2025</span>
+    <h2>Të Zgjedhura për Ju</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80" alt="Fashion 1" loading="lazy">
+      <div class="product-overlay">
+        <span class="p-cat">Fustane</span>
+        <div class="p-name">Midnight Rose</div>
+        <div class="p-price">€ 265</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80" alt="Fashion 2" loading="lazy">
+      <div class="product-overlay">
+        <span class="p-cat">Blazer</span>
+        <div class="p-name">Autumn Edit</div>
+        <div class="p-price">€ 320</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1592669241067-2a7f6a3b7d79?w=600&q=80" alt="Fashion 3" loading="lazy">
+      <div class="product-overlay">
+        <span class="p-cat">Aksesore</span>
+        <div class="p-name">Golden Hour</div>
+        <div class="p-price">€ 145</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1554412933-514a83d2f3c8?w=600&q=80" alt="Fashion 4" loading="lazy">
+      <div class="product-overlay">
+        <span class="p-cat">Set</span>
+        <div class="p-name">Soft Luxe</div>
+        <div class="p-price">€ 410</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80" alt="Fashion 5" loading="lazy">
+      <div class="product-overlay">
+        <span class="p-cat">Pallto</span>
+        <div class="p-name">Cashmere Elite</div>
+        <div class="p-price">€ 620</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Fashion 6" loading="lazy">
+      <div class="product-overlay">
+        <span class="p-cat">Fustane</span>
+        <div class="p-name">Champagne Soir</div>
+        <div class="p-price">€ 355</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-text reveal">
+    <span class="eyebrow">Historia Jonë</span>
+    <h2>Moda si<br>Art i Gjallë</h2>
+    <p>VELOUR lindi nga një pasion i thellë për elegancën autentike. Çdo copë rrobash tregon një histori — nga materialet premium të zgjedhura me kujdes deri te detajet artizanale që dallojnë një veshje të zakonshme nga një vepër arti. Ne besojmë se moda është mënyra juaj të flisni pa fjalë.</p>
+  </div>
+  <div class="about-img-wrap reveal">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" alt="Boutique interior" loading="lazy">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-logo">Velour</div>
+  <ul class="footer-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Facebook</a></li>
+    <li><a href="#">Pinterest</a></li>
+    <li><a href="#">Kontakt</a></li>
+    <li><a href="#">Politika</a></li>
+  </ul>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <p>© 2025 VELOUR Boutique. Të gjitha të drejtat e rezervuara.</p>
+    <p style="margin-top:0.6rem;">Made by <a href="https://brigli-the-coder.com" target="_blank" rel="noopener">Brigli The Coder</a></p>
+    <p style="margin-top:0.3rem;"><a href="https://brigli-the-coder.com" target="_blank" rel="noopener">brigli-the-coder.com</a></p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   3D CANVAS — Floating Particles & Orbs
+═══════════════════════════════════════ */
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], mouse = { x: 0, y: 0 };
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initParticles(); });
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x  = Math.random() * W;
+    this.y  = Math.random() * H;
+    this.z  = Math.random() * 1 + 0.2;
+    this.r  = (Math.random() * 1.5 + 0.3) * this.z;
+    this.vx = (Math.random() - 0.5) * 0.3 * this.z;
+    this.vy = (Math.random() - 0.5) * 0.3 * this.z;
+    this.alpha = Math.random() * 0.4 + 0.1;
+    this.gold  = Math.random() > 0.65;
+  }
+  update() {
+    this.x += this.vx + (mouse.x / W - 0.5) * 0.06 * this.z;
+    this.y += this.vy + (mouse.y / H - 0.5) * 0.06 * this.z;
+    if (this.x < -10 || this.x > W+10 || this.y < -10 || this.y > H+10) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+    ctx.fillStyle = this.gold
+      ? `rgba(201,169,110,${this.alpha})`
+      : `rgba(245,240,232,${this.alpha * 0.5})`;
+    ctx.fill();
+  }
+}
+
+// Large soft orbs
+class Orb {
+  constructor() { this.reset(); }
+  reset() {
+    this.x   = Math.random() * W;
+    this.y   = Math.random() * H;
+    this.r   = Math.random() * 200 + 80;
+    this.vx  = (Math.random() - 0.5) * 0.15;
+    this.vy  = (Math.random() - 0.5) * 0.15;
+    this.hue = Math.random() > 0.5 ? '201,169,110' : '140,100,50';
+    this.alpha = Math.random() * 0.05 + 0.02;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < -this.r || this.x > W+this.r) this.vx *= -1;
+    if (this.y < -this.r || this.y > H+this.r) this.vy *= -1;
+  }
+  draw() {
+    const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r);
+    g.addColorStop(0, `rgba(${this.hue},${this.alpha})`);
+    g.addColorStop(1, `rgba(${this.hue},0)`);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+}
+
+let orbs = [];
+function initParticles() {
+  particles = Array.from({ length: 120 }, () => new Particle());
+  orbs      = Array.from({ length: 5 },   () => new Orb());
+}
+initParticles();
+
+// Connecting lines
+function drawLines() {
+  const d = 120;
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i+1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < d) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(201,169,110,${0.07 * (1 - dist/d)})`;
+        ctx.lineWidth = 0.4;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+let heroVisible = true;
+const observer = new IntersectionObserver(entries => {
+  heroVisible = entries[0].isIntersecting;
+}, { threshold: 0 });
+observer.observe(document.querySelector('.hero'));
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (!heroVisible) { ctx.clearRect(0,0,W,H); return; }
+  ctx.clearRect(0, 0, W, H);
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0e0b08');
+  bg.addColorStop(0.5, '#1a1714');
+  bg.addColorStop(1, '#0a0807');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  orbs.forEach(o => { o.update(); o.draw(); });
+  drawLines();
+  particles.forEach(p => { p.update(); p.draw(); });
+}
+animate();
+
+/* ═══════════════════════════════════════
+   NAVBAR SCROLL
+═══════════════════════════════════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ═══════════════════════════════════════
+   HAMBURGER / MOBILE MENU
+═══════════════════════════════════════ */
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+document.querySelectorAll('.mob-link').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ═══════════════════════════════════════
+   SLIDING RACK — scroll-driven
+═══════════════════════════════════════ */
+const rackSection = document.getElementById('rack');
+const rackInner   = document.getElementById('rackInner');
+let rackOffset = 0;
+
+function updateRack() {
+  const rect = rackSection.getBoundingClientRect();
+  const vh   = window.innerHeight;
+  // progress: 0 when rack enters, 1 when rack exits top
+  const progress = Math.max(0, Math.min(1, -rect.top / (rect.height - vh)));
+  const maxScroll = rackInner.scrollWidth - rackSection.offsetWidth;
+  rackOffset = progress * maxScroll;
+  rackInner.style.transform = `translateX(-${rackOffset}px)`;
+  rackInner.style.transition = 'none';
+}
+
+window.addEventListener('scroll', updateRack, { passive: true });
+updateRack();
+
+/* Drag to scroll (touch + mouse) */
+const rackTrack = document.getElementById('rackTrack');
+let isDragging = false, dragStart = 0, dragBase = 0;
+
+rackTrack.addEventListener('mousedown', e => {
+  isDragging = true; dragStart = e.clientX; dragBase = rackOffset;
+  rackTrack.style.cursor = 'grabbing';
+});
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+  rackTrack.style.cursor = '';
+});
+window.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  const delta = dragStart - e.clientX;
+  const max = rackInner.scrollWidth - rackSection.offsetWidth;
+  rackOffset = Math.max(0, Math.min(max, dragBase + delta));
+  rackInner.style.transform = `translateX(-${rackOffset}px)`;
+});
+
+rackTrack.addEventListener('touchstart', e => {
+  dragStart = e.touches[0].clientX; dragBase = rackOffset;
+}, { passive: true });
+rackTrack.addEventListener('touchmove', e => {
+  const delta = dragStart - e.touches[0].clientX;
+  const max = rackInner.scrollWidth - rackSection.offsetWidth;
+  rackOffset = Math.max(0, Math.min(max, dragBase + delta));
+  rackInner.style.transform = `translateX(-${rackOffset}px)`;
+}, { passive: true });
+
+/* ═══════════════════════════════════════
+   REVEAL ON SCROLL
+═══════════════════════════════════════ */
+const revealEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      revObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revObs.observe(el));
+</script>
+</body>
+    </html>
